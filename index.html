@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graad 4 Afrikaans Oefentoets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .score-board {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .score-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .navigation {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #dee2e6;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 20px;
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #495057;
+        }
+
+        .nav-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #28a745;
+            color: white;
+            transform: translateY(0);
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reading-passage {
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 5px solid #28a745;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .question {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .question h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .question input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .question input:focus {
+            outline: none;
+            border-color: #28a745;
+        }
+
+        .check-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .check-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .grammar-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .topic-questions {
+            display: none;
+        }
+
+        .topic-questions.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #545b62;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Graad 4 Afrikaans Oefentoets</h1>
+            <p>Oefen jou begrips- en taalvaardighede!</p>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="score-number" id="correct-score">0</span>
+                    <span>Korrek ✓</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-number" id="incorrect-score">0</span>
+                    <span>Verkeerd ✗</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-number" id="total-score">0%</span>
+                    <span>Totaal</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('comprehension')">📚 Begrip</button>
+            <button class="nav-btn" onclick="showSection('grammar')">📝 Taalstrukture</button>
+        </div>
+
+        <div class="content">
+            <!-- Comprehension Section -->
+            <div id="comprehension" class="section active">
+                <div class="reading-passage">
+                    <h2>Lees die volgende teks en beantwoord die vrae:</h2>
+                    <br>
+                    <p><strong>Mia en die Koek</strong></p>
+                    <p>Mia en haar ouma bak 'n koek vir Erfenisdag. Hulle gebruik 'n ou resep wat al jare lank in die familie is. Terwyl hulle meel en eiers meng, sing hulle saam ou Afrikaanse liedjies in die warm kombuis. Die reuk van vanilla vul die hele huis. Mia is baie opgewonde omdat sy vir die eerste keer help om die groot familiekoek te bak. Haar ouma vertel stories van haar eie ouma terwyl hulle werk.</p>
+                </div>
+
+                <div class="question">
+                    <h3>1. Wie bak die koek?</h3>
+                    <input type="text" id="comp1" placeholder="Jou antwoord hier...">
+                    <button class="check-btn" onclick="checkAnswer('comp1', ['mia en haar ouma', 'mia en ouma', 'hulle'], '1')">Kontroleer</button>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+
+                <div class="question">
+                    <h3>2. Waar bak hulle die koek?</h3>
+                    <input type="text" id="comp2" placeholder="Jou antwoord hier...">
+                    <button class="check-btn" onclick="checkAnswer('comp2', ['in die kombuis', 'kombuis', 'die kombuis', 'warm kombuis'], '2')">Kontroleer</button>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+
+                <div class="question">
+                    <h3>3. Waarom bak hulle 'n koek?</h3>
+                    <input type="text" id="comp3" placeholder="Jou antwoord hier...">
+                    <button class="check-btn" onclick="checkAnswer('comp3', ['vir erfenisdag', 'erfenisdag'], '3')">Kontroleer</button>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+
+                <div class="question">
+                    <h3>4. Wat sing hulle terwyl hulle bak?</h3>
+                    <input type="text" id="comp4" placeholder="Jou antwoord hier...">
+                    <button class="check-btn" onclick="checkAnswer('comp4', ['ou afrikaanse liedjies', 'afrikaanse liedjies', 'liedjies', 'ou liedjies'], '4')">Kontroleer</button>
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+
+                <div class="question">
+                    <h3>5. Hoekom is Mia opgewonde?</h3>
+                    <input type="text" id="comp5" placeholder="Jou antwoord hier...">
+                    <button class="check-btn" onclick="checkAnswer('comp5', ['sy help vir die eerste keer', 'dit is haar eerste keer', 'eerste keer help bak', 'sy bak vir die eerste keer'], '5')">Kontroleer</button>
+                    <div class="feedback" id="feedback5"></div>
+                </div>
+            </div>
+
+            <!-- Grammar Section -->
+            <div id="grammar" class="section">
+                <div class="grammar-topics">
+                    <div class="topic-card" onclick="showGrammarTopic('meervoude')">
+                        <h3>📚 Meervoude</h3>
+                        <p>Vorm die meervoudsvorme</p>
+                    </div>
+                    <div class="topic-card" onclick="showGrammarTopic('verkleinwoorde')">
+                        <h3>🎀 Verkleinwoorde</h3>
+                        <p>Maak klein goedjies</p>
+                    </div>
+                    <div class="topic-card" onclick="showGrammarTopic('tye')">
+                        <h3>⏰ Werkwoordtye</h3>
+                        <p>Verlede, teenwoordig, toekoms</p>
+                    </div>
+                    <div class="topic-card" onclick="showGrammarTopic('voorsetsels')">
+                        <h3>🔗 Voorsetsels</h3>
+                        <p>Onder, op, in, by...</p>
+                    </div>
+                    <div class="topic-card" onclick="showGrammarTopic('ontkenning')">
+                        <h3>❌ Ontkenning</h3>
+                        <p>nie ... nie</p>
+                    </div>
+                    <div class="topic-card" onclick="showGrammarTopic('stompi')">
+                        <h3>📝 STOMPI</h3>
+                        <p>Woordorde in sinne</p>
+                    </div>
+                </div>
+
+                <!-- Meervoude Questions -->
+                <div id="meervoude" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>📚 Meervoude</h2>
+                    
+                    <div class="question">
+                        <h3>1. Skryf die meervoud van "boek":</h3>
+                        <input type="text" id="mv1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('mv1', ['boeke'], 'mv1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackmv1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Skryf die meervoud van "kat":</h3>
+                        <input type="text" id="mv2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('mv2', ['katte'], 'mv2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackmv2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Skryf die meervoud van "boom":</h3>
+                        <input type="text" id="mv3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('mv3', ['bome'], 'mv3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackmv3"></div>
+                    </div>
+                </div>
+
+                <!-- Verkleinwoorde Questions -->
+                <div id="verkleinwoorde" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>🎀 Verkleinwoorde</h2>
+                    
+                    <div class="question">
+                        <h3>1. Skryf die verkleinwoord van "boom":</h3>
+                        <input type="text" id="vk1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vk1', ['boompie'], 'vk1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvk1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Skryf die verkleinwoord van "neus":</h3>
+                        <input type="text" id="vk2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vk2', ['neusie'], 'vk2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvk2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Skryf die verkleinwoord van "bal":</h3>
+                        <input type="text" id="vk3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vk3', ['balletjie'], 'vk3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvk3"></div>
+                    </div>
+                </div>
+
+                <!-- Tye Questions -->
+                <div id="tye" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>⏰ Werkwoordtye</h2>
+                    
+                    <div class="question">
+                        <h3>1. Skryf in verlede tyd: "Ons speel in die tuin."</h3>
+                        <input type="text" id="ty1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('ty1', ['ons het in die tuin gespeel', 'ons het gespeel'], 'ty1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackty1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Skryf in toekomende tyd: "Sy eet 'n appel."</h3>
+                        <input type="text" id="ty2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('ty2', ['sy sal n appel eet'], 'ty2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackty2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Skryf in verlede tyd: "Ek lees 'n boek."</h3>
+                        <input type="text" id="ty3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('ty3', ['ek het n boek gelees'], 'ty3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackty3"></div>
+                    </div>
+                </div>
+
+                <!-- Voorsetsels Questions -->
+                <div id="voorsetsels" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>🔗 Voorsetsels</h2>
+                    
+                    <div class="question">
+                        <h3>1. Vul in: "Die boek lê ___ die tafel."</h3>
+                        <input type="text" id="vs1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vs1', ['op'], 'vs1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvs1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Vul in: "Die kat kruip ___ die tafel."</h3>
+                        <input type="text" id="vs2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vs2', ['onder'], 'vs2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvs2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Vul in: "Ons stap ___ die skool."</h3>
+                        <input type="text" id="vs3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('vs3', ['na', 'skool toe'], 'vs3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackvs3"></div>
+                    </div>
+                </div>
+
+                <!-- Ontkenning Questions -->
+                <div id="ontkenning" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>❌ Ontkenning</h2>
+                    
+                    <div class="question">
+                        <h3>1. Maak negatief: "Ek eet nou."</h3>
+                        <input type="text" id="on1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('on1', ['ek eet nie nou nie'], 'on1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackon1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Maak negatief: "Hulle speel buite."</h3>
+                        <input type="text" id="on2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('on2', ['hulle speel nie buite nie'], 'on2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackon2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Skryf as bevelsin (negatief): "Hardloop!"</h3>
+                        <input type="text" id="on3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('on3', ['moenie hardloop nie'], 'on3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackon3"></div>
+                    </div>
+                </div>
+
+                <!-- STOMPI Questions -->
+                <div id="stompi" class="topic-questions">
+                    <button class="back-btn" onclick="backToTopics()">← Terug na Onderwerpe</button>
+                    <h2>📝 STOMPI - Woordorde</h2>
+                    
+                    <div class="question">
+                        <h3>1. Rangskik volgens STOMPI: "eet / die meisie / vanmiddag / rustig / haar toebroodjie / by die venster"</h3>
+                        <input type="text" id="st1" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('st1', ['die meisie eet vanmiddag haar toebroodjie rustig by die venster'], 'st1')">Kontroleer</button>
+                        <div class="feedback" id="feedbackst1"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Rangskik volgens STOMPI: "speel / die kinders / gister / vrolik / in die park"</h3>
+                        <input type="text" id="st2" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('st2', ['die kinders het gister vrolik in die park gespeel'], 'st2')">Kontroleer</button>
+                        <div class="feedback" id="feedbackst2"></div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Rangskik volgens STOMPI: "lees / ek / elke aand / rustig / my boek / in my kamer"</h3>
+                        <input type="text" id="st3" placeholder="Jou antwoord hier...">
+                        <button class="check-btn" onclick="checkAnswer('st3', ['ek lees elke aand my boek rustig in my kamer'], 'st3')">Kontroleer</button>
+                        <div class="feedback" id="feedbackst3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let correctAnswers = 0;
+        let totalAttempts = 0;
+        let answeredQuestions = new Set();
+
+        // Show section function
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (section === 'grammar') {
+                document.querySelectorAll('.topic-questions').forEach(t => t.classList.remove('active'));
+                document.querySelector('.grammar-topics').style.display = 'grid';
+            }
+        }
+
+        // Show grammar topic function
+        function showGrammarTopic(topic) {
+            document.querySelector('.grammar-topics').style.display = 'none';
+            document.querySelectorAll('.topic-questions').forEach(t => t.classList.remove('active'));
+            document.getElementById(topic).classList.add('active');
+        }
+
+        // Back to topics function
+        function backToTopics() {
+            document.querySelector('.grammar-topics').style.display = 'grid';
+            document.querySelectorAll('.topic-questions').forEach(t => t.classList.remove('active'));
+        }
+
+        // Check answer function
+        function checkAnswer(inputId, correctOptions, feedbackId) {
+            const input = document.getElementById(inputId);
+            const feedback = document.getElementById('feedback' + feedbackId);
+            const userAnswer = input.value.toLowerCase().trim();
+            
+            const wasAlreadyCorrect = answeredQuestions.has(feedbackId);
+            
+            let isCorrect = false;
+            for (let correct of correctOptions) {
+                if (userAnswer === correct.toLowerCase()) {
+                    isCorrect = true;
+                    break;
+                }
+            }
+            
+            feedback.style.display = 'block';
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = '🎉 Korrek! Baie goed!';
+                input.style.borderColor = '#28a745';
+                
+                if (!wasAlreadyCorrect) {
+                    updateScore(true);
+                    answeredQuestions.add(feedbackId);
+                }
+            } else {
+                feedback.className = 'feedback incorrect';
+                let explanation = getExplanation(inputId);
+                feedback.innerHTML = '❌ Verkeerd. ' + explanation + '<br>Die korrekte antwoord is: <strong>' + correctOptions[0] + '</strong>';
+                input.style.borderColor = '#dc3545';
+                
+                if (!wasAlreadyCorrect) {
+                    updateScore(false);
+                }
+            }
+        }
+
+        // Get explanation function
+        function getExplanation(inputId) {
+            const explanations = {
+                'comp1': 'Let op die vraag "Wie?" - dit vra na die persone wat bak.',
+                'comp2': 'Die vraag "Waar?" vra na die plek waar hulle bak.',
+                'comp3': 'Die vraag "Waarom?" vra na die rede vir die bak.',
+                'comp4': 'Kyk na wat hulle sing terwyl hulle werk.',
+                'comp5': 'Waarom is Mia opgewonde? Kyk na die sin oor haar eerste keer.',
+                'mv1': 'Meervoud van "boek": voeg -e by.',
+                'mv2': 'Meervoud van "kat": kort klinker + konsonant, verdubbel t en voeg e by.',
+                'mv3': 'Meervoud van "boom": langtoon, voeg net -e by.',
+                'vk1': 'Verkleinwoord van "boom": boom + pie = boompie.',
+                'vk2': 'Verkleinwoord van "neus": neus + ie = neusie.',
+                'vk3': 'Verkleinwoord van "bal": bal + letjie = balletjie.',
+                'ty1': 'Verlede tyd: gebruik "het" + werkwoord met "ge-".',
+                'ty2': 'Toekomende tyd: gebruik "sal" + werkwoord aan die einde.',
+                'ty3': 'Verlede tyd: "het" + "ge-" + werkwoord.',
+                'vs1': 'Watter voorsetsel gebruik ons vir iets wat bo-op iets anders lê?',
+                'vs2': 'Watter voorsetsel gebruik ons vir iets wat laer as iets anders is?',
+                'vs3': 'Watter voorsetsel gebruik ons vir rigting/beweging?',
+                'on1': 'Ontkenning: gebruik "nie" voor en na die sin.',
+                'on2': 'Ontkenning: plaas "nie" voor en na die belangrike deel.',
+                'on3': 'Bevelsin negatief: gebruik "moenie" + werkwoord + "nie".',
+                'st1': 'STOMPI: Onderwerp - Tyd - Voorwerp - Manier - Plek - Werkwoord.',
+                'st2': 'STOMPI: Onderwerp - Tyd - Manier - Plek - Werkwoord.',
+                'st3': 'STOMPI: Onderwerp - Tyd - Voorwerp - Manier - Plek - Werkwoord.'
+            };
+            
+            return explanations[inputId] || 'Probeer weer!';
+        }
+
+        // Update score function
+        function updateScore(isCorrect) {
+            if (isCorrect) {
+                correctAnswers++;
+            }
+            totalAttempts++;
+            
+            // Update score display
+            document.getElementById('correct-score').textContent = correctAnswers;
+            document.getElementById('incorrect-score').textContent = totalAttempts - correctAnswers;
+            
+            const percentage = totalAttempts > 0 ? Math.round((correctAnswers / totalAttempts) * 100) : 0;
+            document.getElementById('total-score').textContent = percentage + '%';
+            
+            // Update progress bar
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = percentage + '%';
+        }
+
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('progress-fill').style.width = '0%';
+        });
+    </script>
+</body>
+</html>
+                
